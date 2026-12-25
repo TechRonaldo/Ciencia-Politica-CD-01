@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d4af37" />
+  <link rel="manifest" href="manifest_futurista.json" />
+  <title>Ciência Política — Suíte Futurista Dourada (42 Blocos • 360 Cards)</title>
+  <style>
+    :root {
+      --bg: #070604;
+      --bg-panel: rgba(20, 17, 10, 0.78);
+      --bg-solid: #12100a;
+      --bg-card: #19150c;
+      --text: #fefce8;
+      --muted: #b8a97e;
+      --gold: #d4af37;
+      --gold-bright: #facc15;
+      --gold-amber: #f59e0b;
+      --gold-deep: #7c580f;
+      --border: rgba(212, 175, 55, 0.28);
+      --border-strong: rgba(250, 204, 21, 0.55);
+      --glow: 0 0 24px rgba(212, 175, 55, 0.22);
+      --green: #22c55e;
+      --green-dark: #15803d;
+      --red: #ef4444;
+      --red-dark: #991b1b;
+      --watermark: rgba(250, 204, 21, 0.035);
+    }
+    body.light {
+      --bg: #faf6eb;
+      --bg-panel: rgba(255, 252, 240, 0.88);
+      --bg-solid: #ffffff;
+      --bg-card: #fffdf5;
+      --text: #1c1917;
+      --muted: #786a46;
+      --border: rgba(180, 134, 11, 0.28);
+      --border-strong: rgba(180, 134, 11, 0.65);
+      --glow: 0 10px 28px rgba(180, 134, 11, 0.14);
+      --watermark: rgba(180, 83, 9, 0.045);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 30%, rgba(250, 204, 21, 0.09), transparent 40%),
+        linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      padding: 40px;
+      transform: rotate(-18deg) scale(1.25);
+    }
+    .watermark span {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--watermark);
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Header HUD */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+      padding: 12px 16px;
+    }
+    .topbar {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fde047, #b8860b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45), 0 3px 0 #7c580f;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fef08a, #d4af37, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    body.light .brand h1 {
+      background: linear-gradient(90deg, #92400e, #b8860b, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--bg-solid);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--glow);
+    }
+
+    /* 3D Futuristic Buttons */
+    .btn-3d {
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      border-radius: 13px;
+      padding: 10px 15px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      cursor: pointer;
+      color: #1c1202;
+      background: linear-gradient(180deg, #fde047 0%, #d4af37 55%, #b45309 100%);
+      box-shadow: 0 4px 0 #6b4706, 0 0 16px rgba(212, 175, 55, 0.28);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+    .btn-3d:hover { filter: brightness(1.08); }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6b4706;
+    }
+    .btn-3d.dark-gold {
+      color: #fefce8;
+      background: linear-gradient(180deg, #2d2412 0%, #1a150b 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 0 #0a0804, 0 0 12px rgba(212, 175, 55, 0.15);
+    }
+    body.light .btn-3d.dark-gold {
+      color: #422006;
+      background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
+      box-shadow: 0 4px 0 #d6c596;
+    }
+    .btn-3d.dark-gold:active { box-shadow: 0 1px 0 #0a0804; }
+    .btn-3d.green {
+      color: #fff;
+      border-color: rgba(134, 239, 172, 0.45);
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      box-shadow: 0 4px 0 #14532d;
+    }
+    .btn-3d.green:active { box-shadow: 0 1px 0 #14532d; }
+    .btn-3d.red {
+      color: #fff;
+      border-color: rgba(252, 165, 165, 0.45);
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      box-shadow: 0 4px 0 #7f1d1d;
+    }
+    .btn-3d.red:active { box-shadow: 0 1px 0 #7f1d1d; }
+    .btn-icon { padding: 8px 11px; border-radius: 12px; font-size: 14px; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 16px 96px;
+    }
+
+    /* Hero HUD Card */
+    .hero-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-bottom: 4px solid var(--gold);
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #fde047, transparent);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+    body.light .hero-tag { color: #92400e; }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    body.light .progress-wrap { background: #ede3c7; }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #92400e, #d4af37, #fde047);
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+      transition: width 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Filter Tabs & Search */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--gold-bright);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #b45309);
+      color: #1c1202;
+      border-color: #fef08a;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
+    }
+
+    /* Module Header */
+    .module-banner {
+      width: 100%;
+      max-width: 720px;
+      margin: 26px auto 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.18), rgba(20, 17, 10, 0.35));
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--gold-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.light .module-banner {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.2), rgba(255, 255, 255, 0.85));
+    }
+    .module-banner strong {
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      color: var(--gold-bright);
+    }
+    body.light .module-banner strong { color: #92400e; }
+    .module-banner span {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Futuristic Zigzag Trail */
+    .trail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 4px 0 36px;
+    }
+    .node-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+    .node-row.left { transform: translateX(-92px); }
+    .node-row.mid-left { transform: translateX(-46px); }
+    .node-row.center { transform: translateX(0); }
+    .node-row.mid-right { transform: translateX(46px); }
+    .node-row.right { transform: translateX(92px); }
+    @media (max-width: 560px) {
+      .node-row.left { transform: translateX(-46px); }
+      .node-row.mid-left { transform: translateX(-23px); }
+      .node-row.mid-right { transform: translateX(23px); }
+      .node-row.right { transform: translateX(46px); }
+    }
+    .node-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 240px;
+    }
+    .node-btn {
+      width: 88px;
+      height: 82px;
+      border-radius: 26px;
+      border: 2px solid rgba(254, 240, 138, 0.78);
+      cursor: pointer;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .node-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-3px);
+    }
+    .node-btn:active {
+      transform: translateY(6px);
+    }
+    .node-badge {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      background: var(--bg-solid);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+    }
+    body.light .node-badge { color: #92400e; }
+    .node-label {
+      margin-top: 9px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+    .node-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .node-meta {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+    }
+    body.light .node-meta { color: #92400e; }
+
+    /* Modal Flashcard */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 2, 0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-solid);
+      border: 1px solid var(--border-strong);
+      border-bottom: 6px solid var(--gold);
+      border-radius: 26px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), var(--glow);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+    body.light .modal-title { color: #92400e; }
+    .flashcard {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-bottom: 5px solid var(--gold);
+      border-radius: 22px;
+      padding: 30px 22px;
+      min-height: 240px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.06);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .flashcard:hover { border-color: var(--gold-bright); }
+    .flashcard:active { transform: scale(0.99); }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    body.light .card-tag { color: #92400e; }
+    .card-text {
+      font-size: 18px;
+      line-height: 1.48;
+      font-weight: 800;
+    }
+    .card-answer {
+      font-size: 16px;
+      line-height: 1.58;
+      font-weight: 500;
+    }
+    .card-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .modal-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .modal-controls.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 12px 16px 36px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark" id="watermark"></div>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">👑</div>
+        <div>
+          <h1>Ciência Política • Suíte Dourada</h1>
+          <small>Cargo 11: Analista Legislativo – Registro e Redação</small>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill" title="Nível">🎖️ Nv.<span id="levelVal">1</span></div>
+        <div class="pill" title="Ofensiva">🔥 <span id="streakVal">0</span></div>
+        <div class="pill" title="XP">⚡ <span id="xpVal">0</span> XP</div>
+        <div class="pill" title="Dominados">🏆 <span id="masteredVal">0</span>/360</div>
+        <button class="btn-3d dark-gold btn-icon" id="soundBtn" title="Alternar som">🔊</button>
+        <button class="btn-3d dark-gold btn-icon" id="themeBtn" title="Alternar tema">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-card">
+      <span class="hero-tag">✦ Edição Futurista Unificada • 42 Blocos • 360 Flashcards</span>
+      <div class="hero-title">Ciência Política Completa — Tópicos 1 a 11</div>
+      <div class="hero-sub">
+        <strong>Módulo I (1–5):</strong> Regimes, Governo, Representação, Poderes & Eleições •
+        <strong>Módulo II (6–8):</strong> Partidos, Org. Política BR & Geopolítica •
+        <strong>Módulo III (9–11):</strong> Teoria do Estado, Formação BR & História do Voto.
+      </div>
+      <div class="progress-row">
+        <span>Progresso Geral da Suíte</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="actions-row">
+        <button class="btn-3d" id="quickReviewBtn">⚡ Revisão Rápida (15)</button>
+        <button class="btn-3d dark-gold" id="reviewWrongBtn">🔁 Revisar Pendentes (<span id="pendingCount">0</span>)</button>
+        <button class="btn-3d dark-gold" id="cpfBtn">🪪 CPF Marca d'água</button>
+        <button class="btn-3d dark-gold" id="resetBtn">🗑️ Zerar</button>
+      </div>
+    </section>
+
+    <section class="controls-bar">
+      <div class="tabs" id="moduleTabs">
+        <button class="tab-btn active" data-mod="0">🌐 Todos (42 blocos • 360)</button>
+        <button class="tab-btn" data-mod="1">🏛️ Módulo I: Tóp. 1–5 (16 • 130)</button>
+        <button class="tab-btn" data-mod="2">🧭 Módulo II: Tóp. 6–8 (14 • 120)</button>
+        <button class="tab-btn" data-mod="3">👑 Módulo III: Tóp. 9–11 (12 • 110)</button>
+      </div>
+      <input type="search" class="search-input" id="searchInput" placeholder="🔎 Filtrar blocos ou temas (ex.: Weber, Eleitoral, Vargas, BRICS, CF/88)..." />
+    </section>
+
+    <section class="trail" id="trail"></section>
+  </main>
+
+  <footer>
+    Ciência Política — Suíte Futurista Dourada • Progresso salvo localmente • PWA pronto (sw_futurista.js / manifest_futurista.json)
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Bloco</div>
+        <button class="btn-3d dark-gold btn-icon" id="closeModalBtn">✖</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="sessionBar"></div>
+      </div>
+      <div class="flashcard" id="flashcard">
+        <div class="card-tag" id="cardTag">Pergunta</div>
+        <div class="card-text" id="cardBody"></div>
+        <div class="card-hint" id="cardHint">Toque no card para revelar a resposta</div>
+      </div>
+      <div class="modal-controls" id="frontControls">
+        <button class="btn-3d" id="flipBtn">👀 Mostrar Resposta</button>
+        <button class="btn-3d dark-gold" id="skipBtn">⏭️ Pular</button>
+      </div>
+      <div class="modal-controls three" id="backControls" style="display:none;">
+        <button class="btn-3d red" id="againBtn">😓 Errei</button>
+        <button class="btn-3d" id="hardBtn">🤔 Quase (+5)</button>
+        <button class="btn-3d green" id="goodBtn">✅ Dominei (+10)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BLOCKS = [{"id": 1, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Regimes Políticos I", "subtitle": "Conceito e Democracia", "icon": "🏛️", "color": "#facc15", "shadow": "#a16207", "cards": [["O que distingue regime político de sistema de governo na Ciência Política?", "O regime político define a relação entre Estado e sociedade quanto à participação e às liberdades (democracia, autoritarismo, totalitarismo). Já o sistema de governo trata da relação entre Executivo e Legislativo (presidencialismo, parlamentarismo)."], ["O que é poliarquia segundo Robert Dahl?", "É a democracia real ou empírica, caracterizada por duas dimensões: contestação pública (liberdade de oposição) e inclusividade (participação eleitoral ampla), sustentada por garantias institucionais."], ["Qual a diferença entre democracia direta, representativa e semidireta?", "Na direta, o povo decide sem intermediários; na representativa, elege representantes; na semidireta, combina representação com instrumentos diretos como plebiscito, referendo e iniciativa popular."], ["O que caracteriza a democracia delegativa de Guillermo O'Donnell?", "É uma democracia na qual o presidente eleito se vê autorizado a governar como julgar adequado, com baixa accountability horizontal entre os Poderes, ainda que haja eleições livres."], ["O que significa accountability vertical e accountability horizontal?", "A vertical ocorre entre cidadãos e governantes (voto, protesto, imprensa); a horizontal ocorre entre instituições do próprio Estado (freios e contrapesos, tribunais de contas, Ministério Público)."], ["Quais os dois elementos essenciais da definição minimalista (procedural) de democracia de Schumpeter?", "A competição eleitoral livre entre elites pelo voto popular e a alternância pacífica de poder, tratando a democracia como método de escolha de lideranças."], ["O que diferencia democracia procedural de democracia substantiva?", "A procedural foca nas regras do jogo eleitoral e nas instituições; a substantiva acrescenta resultados sociais, redução de desigualdades e efetividade de direitos fundamentais."], ["O que é o paradoxo de Condorcet na teoria da escolha social?", "Mostra que preferências individuais transitivas podem gerar ciclos de maioria intransitivos (A vence B, B vence C, C vence A), dificultando uma única vontade coletiva."]]}, {"id": 2, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Regimes Políticos II", "subtitle": "Autoritarismo e Totalitarismo", "icon": "🛡️", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Quais os quatro traços clássicos do autoritarismo segundo Juan Linz?", "Pluralismo político limitado e não responsável; mentalidades (não ideologia rígida) como guia; baixa mobilização política; e liderança de um indivíduo ou pequeno grupo com limites formais pouco definidos."], ["Como Juan Linz diferencia totalitarismo de autoritarismo?", "O totalitarismo exige ideologia oficial abrangente, partido único de massa, mobilização contínua e terror policial sistemático para transformar a sociedade. O autoritarismo aceita apatia política e pluralismo limitado."], ["O que Hannah Arendt aponta como eixo do totalitarismo?", "A combinação entre ideologia e terror, com o objetivo de eliminar a espontaneidade humana e atomizar a sociedade em massas isoladas."], ["O que é um regime sultanista na tipologia de Linz e Stepan?", "É uma forma extrema de patrimonialismo autoritário, baseada em poder pessoal arbitrário do líder, lealdade familiar ou clientelista, sem ideologia nem regras institucionais estáveis."], ["Qual o papel da censura nos regimes autoritários?", "Controlar a esfera pública para impedir a organização da oposição, manter a aparência de consenso e limitar o acesso a informações independentes."], ["O que é um regime pós-totalitário?", "É um regime que sucedeu o totalitarismo clássico: mantém o partido único, mas reduz o terror de massa e a mobilização ideológica, burocratizando o controle."], ["O que diferencia autocracia eleitoral de democracia liberal?", "Na autocracia eleitoral existem eleições periódicas, mas elas são desequilibradas por restrições à imprensa, uso da máquina pública e perseguição à oposição, impedindo alternância real."], ["Por que regimes autoritários frequentemente realizam eleições sem competição plena?", "Para obter legitimidade interna e externa, cooptar elites, monitorar o apoio popular e gerenciar disputas entre facções governistas."]]}, {"id": 3, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Regimes Políticos III", "subtitle": "Híbridos e Qualidade Democrática", "icon": "⚖️", "color": "#fbbf24", "shadow": "#b45309", "cards": [["O que são regimes híbridos (ou zonas cinzentas)?", "Sistemas políticos que combinam instituições democráticas formais (como eleições e constituição) com práticas autoritárias que distorcem a competição política e os direitos civis."], ["O que Levitsky e Way definem como autoritarismo competitivo?", "Um regime em que instituições democráticas existem formalmente, mas o campo de jogo é sistematicamente inclinado em favor do governante por meio de recursos estatais, mídia e Judiciário parcial."], ["O que caracteriza a erosão democrática (democratic backsliding)?", "O enfraquecimento gradual das normas e instituições democráticas promovido por líderes eleitos, sem necessariamente ocorrer um golpe militar clássico."], ["O que é tolerância mútua na análise de Levitsky e Ziblatt?", "É a norma informal pela qual rivais políticos reconhecem uns aos outros como opositores legítimos, e não como inimigos existenciais."], ["O que significa reserva institucional (forbearance)?", "É a contenção no exercício de poderes legais: deixar de usar uma prerrogativa formal ao limite quando isso pode destruir o equilíbrio democrático."], ["O que é iliberalismo eleitoral (democracia iliberal)?", "Cenário em que há eleições majoritárias competitivas, mas com erosão do Estado de direito, da separação de Poderes e da proteção de minorias."], ["O que é a transição democrática pactuada?", "A passagem de um regime autoritário para a democracia negociada entre setores moderados do regime e da oposição, reduzindo o risco de ruptura violenta."], ["O que caracteriza a consolidação democrática segundo Linz e Stepan?", "Quando a democracia se torna 'the only game in town': comportamental, atitudinal e constitucionalmente aceita pelos atores políticos e pela sociedade."]]}, {"id": 4, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Formas de Governo", "subtitle": "República vs. Monarquia", "icon": "👑", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Qual a diferença essencial entre forma de governo e sistema de governo?", "Forma de governo diz respeito ao modo de investidura e duração da Chefia de Estado (República ou Monarquia). Sistema de governo trata da relação entre Executivo e Legislativo."], ["Quais os três atributos clássicos da República?", "Eletividade do chefe de Estado, temporariedade do mandato e responsabilidade política/jurídica pelos atos praticados."], ["Quais os atributos clássicos da Monarquia?", "Hereditariedade, vitaliciedade e irresponsabilidade política do monarca (na monarquia constitucional, o rei reina mas não governa)."], ["O que diferencia monarquia absoluta de monarquia constitucional?", "Na absoluta, o monarca concentra os Poderes sem limites legais efetivos. Na constitucional, o poder do monarca é limitado pela Constituição e, em regra, exercido por um governo parlamentar."], ["O que caracteriza o Estado unitário em contraste com o federal?", "No unitário há um único centro de poder político-legislativo. No federal há repartição constitucional de competências entre União e entes autônomos."], ["No Brasil, o federalismo é uma forma de Estado ou de governo?", "Forma de Estado. A República é a forma de governo, e o presidencialismo é o sistema de governo."], ["O que é república oligárquica?", "Um regime formalmente republicano em que o poder efetivo é concentrado por uma pequena elite econômica ou política, com restrição prática à participação popular."], ["Por que a periodicidade de mandatos é central no republicanismo?", "Para impedir a perpetuação pessoal no poder, garantir a renovação política e reforçar a ideia de que o governo pertence à coletividade (res publica)."]]}, {"id": 5, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Sistemas de Governo I", "subtitle": "Presidencialismo", "icon": "🏢", "color": "#facc15", "shadow": "#a16207", "cards": [["Qual a característica definidora do presidencialismo?", "A acumulação das funções de Chefe de Estado e Chefe de Governo na mesma pessoa (o Presidente), eleito por mandato fixo e independente do Legislativo."], ["O que é a dupla legitimidade democrática no presidencialismo?", "Tanto o Presidente quanto o Parlamento são eleitos diretamente pelo povo, o que pode gerar impasses quando ambos têm maiorias e agendas opostas."], ["O que Juan Linz chama de rigidez do presidencialismo?", "O mandato fixo do presidente dificulta a substituição rápida do governo em crises graves, exigindo mecanismos traumáticos como o impeachment."], ["Como se dá a responsabilização do Presidente no presidencialismo?", "Não há voto de desconfiança político comum; a destituição ocorre por impeachment, fundado em crime de responsabilidade."], ["O que é o poder de veto presidencial?", "É a faculdade do Chefe do Executivo de rejeitar total ou parcialmente um projeto de lei aprovado pelo Legislativo, geralmente sujeito à derrubada por maioria qualificada."], ["O que são medidas provisórias no presidencialismo brasileiro?", "Atos normativos com força de lei editados pelo Presidente em casos de relevância e urgência, submetidos imediatamente à apreciação do Congresso Nacional."], ["Qual o papel dos ministros de Estado no presidencialismo?", "São auxiliares de livre nomeação e exoneração pelo Presidente, sem dependência de voto de confiança do Parlamento."], ["O que é governo dividido no presidencialismo?", "Situação em que o partido ou coalizão do Presidente não detém maioria em uma ou em ambas as Casas do Legislativo."]]}, {"id": 6, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Sistemas de Governo II", "subtitle": "Parlamentarismo e Semipresidencialismo", "icon": "🤝", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Como se divide a chefia do Executivo no parlamentarismo?", "Há separação entre Chefe de Estado (Presidente ou Monarca, com função simbólica e moderadora) e Chefe de Governo (Primeiro-Ministro, com função política e administrativa)."], ["O que é o voto de desconfiança (moção de censura)?", "Mecanismo pelo qual o Parlamento retira o apoio ao Gabinete, provocando a queda do Primeiro-Ministro e a formação de novo governo ou convocação de eleições."], ["O que é a moção de censura construtiva (modelo alemão)?", "O Parlamento só pode derrubar o Primeiro-Ministro se, simultaneamente, eleger seu sucessor por maioria absoluta, evitando vácuo de poder."], ["Qual a principal vantagem e desvantagem do parlamentarismo?", "Vantagem: flexibilidade para resolver crises políticas sem trauma institucional. Desvantagem: risco de instabilidade ministerial frequente em sistemas muito fragmentados."], ["O que caracteriza o semipresidencialismo (modelo francês)?", "Coexistência de um Presidente eleito diretamente com poderes relevantes e de um Primeiro-Ministro responsável perante o Parlamento."], ["O que é coabitação no semipresidencialismo?", "Ocorre quando o Presidente da República pertence a um campo político e a maioria parlamentar (que sustenta o Primeiro-Ministro) pertence a outro."], ["No parlamentarismo, quem dissolve o Parlamento em caso de impasse?", "Em regra, o Chefe de Estado, a pedido do Primeiro-Ministro, convocando novas eleições gerais."], ["O que diferencia o parlamentarismo monárquico do republicano?", "No monárquico, o Chefe de Estado é um rei ou rainha hereditário; no republicano, é um Presidente eleito (direta ou indiretamente)."]]}, {"id": 7, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Representação Política I", "subtitle": "Teoria e Mandato", "icon": "🗣️", "color": "#fbbf24", "shadow": "#b45309", "cards": [["O que diferencia mandato imperativo de mandato representativo?", "No imperativo, o representante está rigidamente vinculado às instruções dos eleitores e pode ser revogado. No representativo (livre), ele representa a nação inteira com autonomia de voto."], ["Qual a concepção de representação de Edmund Burke?", "O modelo do fiduciário (trustee): o parlamentar não deve ser mero porta-voz local, mas deliberar segundo seu juízo independente em prol do bem comum nacional."], ["O que é o modelo do delegado (delegate) de representação?", "O representante deve atuar estritamente como transmissor das preferências e instruções expressas de seus eleitores."], ["Quais os quatro tipos de representação sistematizados por Hanna Pitkin?", "Formalista (autorização e prestação de contas), descritiva (espelhamento social), simbólica e substantiva (agir no interesse dos representados)."], ["O que é representação descritiva?", "É a ideia de que o Parlamento deve refletir, em sua composição, características sociais relevantes da população, como gênero, raça e região."], ["O que é representação substantiva?", "É a atuação efetiva dos representantes em favor dos interesses, demandas e valores dos grupos representados, independentemente de sua identidade."], ["O que é o recall (revogação de mandato)?", "Instrumento pelo qual eleitores podem destituir um representante antes do término do mandato mediante votação popular."], ["Por que o princípio 'uma pessoa, um voto' é central na representação moderna?", "Porque expressa a igualdade política formal entre os cidadãos no processo de escolha dos representantes."]]}, {"id": 8, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Representação Política II", "subtitle": "Partidos e Ideologias", "icon": "🎯", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Qual a diferença entre partidos de quadros e partidos de massa (Duverger)?", "Partidos de quadros reúnem notáveis com pouca estrutura permanente e foco eleitoral. Partidos de massa têm organização burocrática ampla, filiação extensa e forte vínculo ideológico."], ["O que é o partido catch-all (pega-tudo) de Otto Kirchheimer?", "Partido que atenua sua rigidez ideológica e apelo de classe para atrair o maior número possível de eleitores e maximizar votos."], ["O que caracteriza o partido cartel (Katz e Mair)?", "Partidos fortemente interligados ao Estado, que dependem de financiamento público e colaboram entre si para manter barreiras à entrada de novos competidores."], ["O que é um sistema bipartidário?", "Sistema em que apenas dois partidos têm chance real de conquistar o governo e alternar-se no poder, ainda que existam legendas menores."], ["O que caracteriza o multipartidarismo polarizado de Sartori?", "Elevado número de partidos relevantes com grande distância ideológica entre eles, presença de partidos antissistema e tendência à instabilidade."], ["O que é o número efetivo de partidos (NEP) de Laakso e Taagepera?", "Índice que pondera os partidos pela sua força eleitoral ou parlamentar, medindo a fragmentação real do sistema partidário."], ["O que é a lei de ferro da oligarquia de Robert Michels?", "A tendência de que mesmo organizações democráticas e partidos de massa acabem controlados por uma pequena elite dirigente profissionalizada."], ["O que é fidelidade partidária?", "A obrigação política ou jurídica de o parlamentar permanecer vinculado ao partido pelo qual foi eleito e seguir suas diretrizes em questões relevantes."]]}, {"id": 9, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Representação Política III", "subtitle": "Crise e Participação", "icon": "📢", "color": "#facc15", "shadow": "#a16207", "cards": [["O que é a democracia de público descrita por Bernard Manin?", "Estágio da representação em que o voto se personaliza em torno da imagem dos líderes, a mídia ganha centralidade e a fidelidade partidária tradicional declina."], ["O que diferencia plebiscito de referendo no Brasil?", "O plebiscito é convocado antes da elaboração do ato legislativo ou administrativo; o referendo é convocado depois, para que o povo ratifique ou rejeite a norma."], ["O que é a iniciativa popular de lei?", "Instrumento de democracia semidireta que permite aos cidadãos apresentar projetos de lei diretamente ao Legislativo mediante subscrição mínima de eleitores."], ["O que caracteriza o orçamento participativo?", "Mecanismo de participação direta em que cidadãos deliberam sobre a alocação de parte dos recursos públicos municipais."], ["O que é capital social na obra de Robert Putnam?", "O conjunto de normas de confiança mútua, redes cívicas e associações que fortalecem a cooperação e o desempenho das instituições democráticas."], ["O que é a teoria do eleitor mediano?", "Em uma disputa unidimensional, os candidatos tendem a convergir suas plataformas para o centro ideológico, buscando o apoio do eleitor mediano."], ["O que é apatia política e como ela afeta a representação?", "É o desinteresse ou afastamento dos cidadãos da vida política, que pode reduzir a participação eleitoral e ampliar o peso de grupos organizados."], ["Qual o papel dos conselhos de políticas públicas na democracia participativa?", "São espaços colegiados com participação do Estado e da sociedade civil voltados à formulação, acompanhamento e controle de políticas setoriais."]]}, {"id": 10, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Poderes I", "subtitle": "Separação e Executivo", "icon": "⚖️", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Qual o objetivo central da separação de Poderes em Montesquieu?", "Evitar a concentração tirânica do poder por meio do princípio de que 'o poder freia o poder', dividindo funções entre órgãos distintos."], ["O que significa a distinção entre funções típicas e atípicas dos Poderes?", "Cada Poder exerce uma função principal (típica) e, excepcionalmente, funções dos demais (atípicas), como o Executivo legislando por MP ou o Legislativo julgando impeachment."], ["O que é o Estado Administrativo moderno?", "A expansão da burocracia estatal e de agências reguladoras especializadas com poder normativo técnico para lidar com sociedades complexas."], ["O que caracteriza a burocracia racional-legal de Max Weber?", "Hierarquia definida, regras impessoais, especialização técnica, seleção por mérito e separação entre o cargo público e o patrimônio privado."], ["O que diferencia poder executivo monocrático de colegiado?", "No monocrático, a chefia cabe a um único indivíduo (Presidente ou Primeiro-Ministro); no colegiado (diretorial, como na Suíça), é exercida por um conselho."], ["O que é poder regulamentar do Executivo?", "A competência para expedir decretos e regulamentos destinados à fiel execução das leis, sem poder criar obrigações que a lei não previu."], ["O que é a discricionariedade administrativa?", "Margem de liberdade conferida por lei ao administrador público para escolher a solução mais conveniente e oportuna, dentro dos limites legais."], ["O que é agenda setting (poder de agenda) do Executivo?", "A capacidade de o governo definir quais temas serão priorizados no Legislativo e na opinião pública, por meio de iniciativa legislativa e urgência."]]}, {"id": 11, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Poderes II", "subtitle": "Poder Legislativo", "icon": "📜", "color": "#fbbf24", "shadow": "#b45309", "cards": [["Quais as duas funções típicas do Poder Legislativo?", "Legislar (produzir normas gerais e abstratas) e fiscalizar/controlar os atos do Poder Executivo, inclusive nas dimensões contábil e orçamentária."], ["O que diferencia bicameralismo congruente de incongruente?", "No congruente, as duas Casas têm composição política semelhante. No incongruente (comum em federações), têm regras de representação distintas, como população e território."], ["O que caracteriza o bicameralismo simétrico vs. assimétrico?", "No simétrico, Câmara e Senado têm poderes legislativos equivalentes; no assimétrico, uma das Casas (em geral a Câmara Baixa) possui supremacia decisória."], ["Qual o papel das comissões permanentes no processo legislativo?", "Especializam o trabalho parlamentar, realizam audiências públicas, analisam mérito e constitucionalidade e podem aprovar projetos em caráter conclusivo."], ["O que são as Comissões Parlamentares de Inquérito (CPIs)?", "Órgãos temporários de investigação com poderes próprios das autoridades judiciais para apurar fato determinado por prazo certo."], ["O que é a imunidade material (inviolabilidade) parlamentar?", "Garantia de que o parlamentar não pode ser responsabilizado civil ou penalmente por suas opiniões, palavras e votos proferidos em razão do mandato."], ["O que é a imunidade formal parlamentar?", "Garantia processual relativa à prisão e ao andamento de processos criminais contra parlamentares, visando proteger o livre exercício do mandato."], ["Qual a importância do registro e redação parlamentar (notas taquigráficas/anais)?", "Assegura a publicidade, a memória institucional, a fidedignidade dos debates e o controle social e histórico da atividade legislativa."]]}, {"id": 12, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Poderes III", "subtitle": "Poder Judiciário", "icon": "🔨", "color": "#d4af37", "shadow": "#7c580f", "cards": [["O que é o controle de constitucionalidade?", "O mecanismo pelo qual se verifica a compatibilidade das leis e atos normativos com a Constituição, invalidando normas incompatíveis."], ["Qual a diferença entre controle difuso e controle concentrado de constitucionalidade?", "No difuso, qualquer juiz ou tribunal pode afastar a lei no caso concreto. No concentrado, um tribunal constitucional ou suprema corte decide em abstrato com efeito geral."], ["O que se entende por judicialização da política?", "Fenômeno de transferência de decisões políticas e sociais relevantes do Executivo e do Legislativo para o Poder Judiciário."], ["O que diferencia judicialização da política de ativismo judicial?", "A judicialização decorre do desenho institucional e da provocação de atores; o ativismo refere-se à postura proativa dos juízes ao interpretar amplamente a Constituição."], ["O que é a dificuldade contramajoritária (Alexander Bickel)?", "O dilema democrático de juízes não eleitos invalidarem decisões aprovadas por representantes eleitos pela maioria popular."], ["Quais as três garantias clássicas da magistratura para independência judicial?", "Vitaliciedade, inamovibilidade e irredutibilidade de subsídios."], ["O que é a função jurisdicional?", "O poder-dever do Estado de aplicar o direito ao caso concreto para solucionar conflitos com força definitiva (coisa julgada)."], ["O que é o princípio da inércia da jurisdição?", "O Judiciário, em regra, não age de ofício: precisa ser provocado por uma parte legitimada para iniciar um processo."]]}, {"id": 13, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Relações entre Poderes", "subtitle": "Freios, Contrapesos e Coalizão", "icon": "🔗", "color": "#facc15", "shadow": "#a16207", "cards": [["O que significa o sistema de freios e contrapesos (checks and balances)?", "Arranjo em que cada Poder possui instrumentos de controle e limitação recíproca sobre os demais, evitando abusos e arbítrio."], ["O que é presidencialismo de coalizão (Sérgio Abranches)?", "Modelo em que um Presidente eleito diretamente, diante de um Congresso multipartidário fragmentado, forma alianças amplas dividindo ministérios para garantir governabilidade."], ["Quais recursos institucionais fortalecem o Executivo no Brasil?", "Iniciativa privativa de leis orçamentárias e administrativas, edição de medidas provisórias, poder de veto, pedido de urgência e execução orçamentária."], ["O que são os atores de veto (veto players) de George Tsebelis?", "Atores individuais ou coletivos cuja concordância é necessária para alterar o status quo legislativo."], ["Como o aumento do número de veto players afeta a produção de políticas?", "Em geral, aumenta a estabilidade das políticas existentes e torna mais difíceis mudanças legislativas amplas."], ["O que é a delegação legislativa do Congresso ao Executivo?", "É a autorização dada pelo Legislativo para que o Executivo regule matérias técnicas ou urgentes, sob supervisão e possibilidade de sustação."], ["O que é o poder de sustação do Congresso Nacional?", "Competência legislativa para sustar atos normativos do Executivo que exorbitem do poder regulamentar ou dos limites da delegação legislativa."], ["O que é a sabatina parlamentar de autoridades indicadas pelo Executivo?", "Mecanismo de freios e contrapesos pelo qual o Senado analisa e aprova ou rejeita indicados para tribunais superiores, agências e embaixadas."]]}, {"id": 14, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Sistemas Eleitorais I", "subtitle": "Majoritário e Proporcional", "icon": "🗳️", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Qual a lógica do sistema eleitoral majoritário?", "Vence o candidato ou chapa que obtiver mais votos (maioria simples em um turno ou maioria absoluta em dois turnos). Prioriza governabilidade e vínculo direto."], ["Qual a lógica do sistema eleitoral proporcional?", "As cadeiras são distribuídas entre partidos e federações na proporção dos votos recebidos. Prioriza representatividade e inclusão de minorias."], ["O que é o sistema distrital puro (FPTP - First Past the Post)?", "Cada distrito elege apenas um representante por maioria simples. Tende a favorecer grandes partidos e reduzir a fragmentação partidária."], ["O que enuncia a Lei de Duverger?", "O sistema majoritário de um turno tende ao bipartidarismo, enquanto o proporcional e o majoritário de dois turnos tendem ao multipartidarismo."], ["O que é o efeito mecânico e o efeito psicológico dos sistemas eleitorais?", "O mecânico é a tradução matemática de votos em cadeiras (desfavorecendo pequenos partidos no distrital). O psicológico é o voto estratégico do eleitor."], ["O que é o sistema eleitoral misto (ex.: Alemanha)?", "Combina voto distrital majoritário com voto proporcional em lista partidária, buscando unir vínculo local e proporcionalidade geral."], ["O que é magnitude do distrito (M)?", "É o número de cadeiras disputadas em cada circunscrição eleitoral. Quanto maior a magnitude, maior tende a ser a proporcionalidade do sistema."], ["Qual sistema eleitoral o Brasil adota para Presidente, Governadores, Prefeitos e Senadores?", "Majoritário (dois turnos para Executivo em geral, exceto municípios com até 200 mil eleitores; turno único de maioria simples para Senador)."]]}, {"id": 15, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Sistemas Eleitorais II", "subtitle": "Fórmulas, Quocientes e Voto", "icon": "📊", "color": "#fbbf24", "shadow": "#b45309", "cards": [["O que é o quociente eleitoral (QE) no Brasil?", "Resultado da divisão do total de votos válidos pelo número de lugares a preencher na circunscrição, desprezada a fração se igual ou inferior a meio."], ["O que é o quociente partidário (QP)?", "Resultado da divisão dos votos válidos obtidos por um partido ou federação pelo quociente eleitoral, indicando as vagas diretas conquistadas."], ["O que é a regra das sobras eleitorais (maiores médias)?", "Método de distribuição das cadeiras remanescentes após o cálculo do quociente partidário, geralmente beneficiando legendas com maiores médias."], ["Qual a diferença entre o método D'Hondt e o método Sainte-Laguë?", "D'Hondt divide votos por 1, 2, 3, 4... (favorecendo levemente partidos maiores). Sainte-Laguë usa 1, 3, 5, 7... (mais favorável a partidos médios e pequenos)."], ["O que diferencia lista aberta de lista fechada no sistema proporcional?", "Na lista aberta, o eleitor vota no candidato e altera a ordem da lista. Na lista fechada, o partido define a ordem prévia dos candidatos."], ["O que é a lista flexível?", "Modelo intermediário em que o partido sugere uma ordem, mas o eleitor pode votar no candidato e influenciar a classificação final."], ["O que é o voto único transferível (STV)?", "Sistema proporcional sem lista partidária fechada, no qual o eleitor ranqueia candidatos por ordem de preferência e excedentes são transferidos."], ["O que é malapportionment (desproporcionalidade de representação territorial)?", "Ocorre quando alguns distritos têm proporcionalmente muito mais cadeiras por eleitor do que outros, violando a igualdade estrita de peso do voto."], ["O que é gerrymandering?", "Manipulação estratégica do desenho das fronteiras dos distritos eleitorais para concentrar ou diluir votos de um partido ou grupo social."]]}, {"id": 16, "module": 1, "moduleName": "Módulo I", "moduleTopics": "Tópicos 1–5: Regimes, Governo, Representação, Poderes & Eleições", "title": "Sistemas Eleitorais III", "subtitle": "Reformas, Barreira e Revisão", "icon": "🏆", "color": "#d4af37", "shadow": "#7c580f", "cards": [["O que é a cláusula de barreira (ou de desempenho) partidária?", "Exigência de percentual mínimo de votos ou de bancada eleita para que o partido tenha acesso ao fundo partidário e ao tempo gratuito de propaganda."], ["O que diferencia federação partidária de coligação eleitoral no Brasil?", "A federação exige atuação unificada nacional por pelo menos quatro anos; a coligação (proibida nas eleições proporcionais) durava apenas a eleição."], ["O que é a desproporcionalidade eleitoral (Índice de Gallagher)?", "Mede a diferença entre a porcentagem de votos obtidos pelos partidos e a porcentagem de cadeiras conquistadas no Parlamento."], ["Qual o principal efeito do financiamento público exclusivo ou misto de campanhas?", "Reduzir a dependência de grandes doadores privados e buscar maior equilíbrio competitivo, embora gere debate sobre custo ao erário."], ["O que é o voto estratégico (ou voto útil)?", "Quando o eleitor deixa de votar em sua primeira preferência por perceber pouca chance de vitória e escolhe uma opção viável para evitar um resultado pior."], ["O que são cotas de gênero na representação eleitoral?", "Regras legais que reservam um percentual mínimo de candidaturas (ou cadeiras) para cada gênero, visando ampliar a representação descritiva feminina."], ["Por que a proibição de coligações proporcionais alterou o sistema partidário brasileiro?", "Porque obrigou cada partido ou federação a atingir o quociente eleitoral por conta própria, reduzindo a proliferação de legendas sem densidade eleitoral."], ["O que caracteriza um sistema eleitoral votado em dois turnos (ballotage)?", "Se nenhum candidato atingir maioria absoluta no primeiro turno, os dois mais votados disputam um segundo turno, promovendo coalizões e legitimidade majoritária."], ["Em síntese, qual o grande dilema no desenho de sistemas eleitorais?", "O trade-off entre representatividade (inclusão fiel da diversidade social, típica do proporcional) e governabilidade/responsabilização (maiorias claras, típica do majoritário)."]]}, {"id": 17, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Partidos I: Origem", "subtitle": "Teoria dos Partidos Políticos", "icon": "🏛️", "color": "#facc15", "shadow": "#a16207", "cards": [["Qual a definição clássica de partido político segundo Giovanni Sartori?", "Qualquer grupo político identificado por um rótulo oficial que se apresenta em eleições e é capaz de colocar candidatos em cargos públicos."], ["Como Maurice Duverger classifica a origem dos partidos políticos?", "Partidos de origem interna (nascidos dentro do Parlamento, de grupos e comitês eleitorais) e partidos de origem externa (criados fora do Parlamento, a partir de sindicatos, igrejas ou movimentos sociais)."], ["O que caracteriza um partido de quadros (notáveis)?", "Estrutura organizacional leve, baixa filiação numérica, dependência de financiamento de elites e atuação centrada em campanhas eleitorais."], ["O que caracteriza um partido de massa na tipologia de Duverger?", "Forte burocracia permanente, filiação ampla, financiamento por cotizações de membros, disciplina rígida e vínculo ideológico ou de classe."], ["Qual é a função de agregação de interesses exercida pelos partidos?", "Reunir demandas dispersas da sociedade, filtrá-las e convertê-las em programas políticos e plataformas eleitorais coerentes."], ["O que são partidos catch-all (pega-tudo) segundo Otto Kirchheimer?", "Partidos que reduzem a rigidez ideológica e o apelo exclusivo de classe para atrair o maior espectro possível de eleitores e maximizar votos."], ["O que define o partido cartel segundo Richard Katz e Peter Mair?", "Partidos altamente dependentes de recursos e subsídios estatais que colaboram entre si para preservar posições institucionais e dificultar novos competidores."], ["O que é um partido-movimento (ou partido antissistema)?", "Agremiação originada de mobilizações sociais ou contestação radical às regras do regime vigente, questionando o consenso político estabelecido."], ["Qual a diferença entre facção partidária e partido político?", "A facção é uma subdivisão interna que disputa influência dentro de uma legenda; o partido é uma organização autônoma que compete externamente por cargos eletivos."]]}, {"id": 18, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Partidos II: Sistemas", "subtitle": "Sistemas Partidários", "icon": "🧭", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Quais os critérios usados por Sartori para classificar sistemas partidários?", "O critério numérico (contando apenas partidos relevantes com potencial de coalizão ou chantagem) e a distância ideológica (grau de polarização)."], ["O que é um partido de coalizão relevante em Sartori?", "Partido que, mesmo pequeno, é necessário para formar maiorias governamentais viáveis no Parlamento ou no Executivo."], ["O que é um partido com potencial de chantagem (blackmail potential)?", "Partido que altera a direção da competição política e obriga os demais a reagirem às suas pautas, mesmo sem integrar o governo."], ["O que caracteriza o pluralismo moderado de Sartori?", "Pequeno número de partidos relevantes (geralmente 3 a 5), baixa distância ideológica, competição centrípeta e governos de coalizão estáveis."], ["O que caracteriza o pluralismo polarizado de Sartori?", "Mais de cinco partidos relevantes, grande distância ideológica, presença de partidos antissistema, oposição bilateral e tendência à competição centrífuga."], ["O que é um sistema de partido predominante?", "Sistema competitivo com eleições livres em que um único partido conquista maioria absoluta repetidamente por vários ciclos eleitorais."], ["O que diferencia sistema hegemônico de partido único?", "No partido único, só existe legalmente uma legenda. No hegemônico, existem partidos satélites permitidos, mas sem chance real de alternância de poder."], ["O que mede o Índice de Número Efetivo de Partidos (NEP) de Laakso e Taagepera?", "A fragmentação real do sistema partidário, ponderando cada legenda pelo seu peso eleitoral ou parlamentar."], ["O que é a volatilidade eleitoral (Índice de Pedersen)?", "A medida da variação líquida de votos ou cadeiras entre partidos de uma eleição para outra, indicando o grau de estabilidade do eleitorado."]]}, {"id": 19, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Partidos III: Clivagens", "subtitle": "Clivagens e Organização", "icon": "🧩", "color": "#fbbf24", "shadow": "#b45309", "cards": [["O que é a teoria das clivagens sociais de Lipset e Rokkan?", "Explica que os sistemas partidários europeus surgiram de divisões históricas profundas: centro-periferia, Igreja-Estado, campo-cidade e capital-trabalho."], ["O que significa a hipótese do 'congelamento' dos sistemas partidários?", "A ideia de que as clivagens sociais cristalizadas no início do século XX mantiveram estáveis os alinhamentos partidários por várias décadas."], ["O que enuncia a Lei de Ferro da Oligarquia de Robert Michels?", "Toda organização complexa, inclusive partidos democráticos, tende a ser controlada por uma pequena elite dirigente profissionalizada."], ["O que é a institucionalização de um sistema partidário (Mainwaring e Scully)?", "Grau de estabilidade da competição, enraizamento social dos partidos, legitimidade das eleições e solidez das organizações partidárias."], ["O que diferencia partido programático de partido clientelista?", "O programático mobiliza apoio por políticas públicas e ideologia; o clientelista troca favores, empregos e benefícios particularistas por votos."], ["O que é alinhamento e desalinhamento partidário?", "Alinhamento é a estabilidade de vínculo entre eleitores e legendas; desalinhamento é o enfraquecimento dessa identificação com crescimento de eleitores independentes."], ["O que é o realinhamento eleitoral (teoria das eleições críticas)?", "Mudança duradoura na base social e no equilíbrio de forças entre partidos após uma crise histórica ou eleição decisiva."], ["Qual o papel da disciplina partidária no processo legislativo?", "Garantir previsibilidade às votações, viabilizar coalizões governamentais e permitir que o eleitor responsabilize claramente os partidos pelos resultados."], ["O que é nacionalização partidária?", "O grau em que os partidos obtêm apoios eleitorais homogêneos em todas as regiões do país, em vez de se concentrarem apenas em redutos locais."]]}, {"id": 20, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Partidos IV: No Brasil", "subtitle": "Legislação e Fidelidade", "icon": "📜", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Quais os requisitos constitucionais básicos para os partidos políticos no Brasil (art. 17 da CF/88)?", "Caráter nacional, proibição de recebimento de recursos estrangeiros, prestação de contas à Justiça Eleitoral e funcionamento parlamentar conforme a lei."], ["O que é a federação partidária no ordenamento brasileiro?", "União formal de dois ou mais partidos que passam a atuar como uma única agremiação nacionalmente por pelo menos quatro anos."], ["Qual a diferença entre federação partidária e coligação eleitoral?", "A coligação foi vedada para eleições proporcionais e durava apenas o pleito; a federação vale para todas as eleições e exige união por quatro anos."], ["O que é a cláusula de barreira (desempenho) progressiva no Brasil?", "Regra que exige percentual mínimo de votos válidos distribuídos em estados ou número mínimo de deputados federais eleitos para acesso ao fundo partidário e rádio/TV."], ["O que diferencia o Fundo Partidário do Fundo Especial de Financiamento de Campanha (FEFC)?", "O Fundo Partidário mantém a estrutura contínua dos partidos; o FEFC (Fundo Eleitoral) é destinado exclusivamente ao custeio das campanhas eleitorais."], ["Quando é permitida a desfiliação partidária sem perda de mandato (justa causa)?", "Em casos como mudança substancial do programa, grave discriminação política pessoal ou durante a janela partidária antes das eleições."], ["A fidelidade partidária aplica-se aos cargos majoritários no Brasil?", "Não. Segundo o STF, a perda do mandato por infidelidade partidária restringe-se aos cargos proporcionais (deputados e vereadores)."], ["O que é a janela partidária?", "Período de 30 dias, seis meses antes do pleito, em que parlamentares de cargos proporcionais podem trocar de partido sem perder o mandato."], ["Como se explica o multipartidarismo altamente fragmentado brasileiro?", "Pela combinação de sistema proporcional de lista aberta, grande magnitude distrital, regras históricas permissivas de criação de legendas e incentivos regionais."]]}, {"id": 21, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Org. Política I: História", "subtitle": "Formação do Estado Brasileiro", "icon": "🇧🇷", "color": "#facc15", "shadow": "#a16207", "cards": [["O que caracterizou o Poder Moderador no Império do Brasil (1824)?", "Quarto poder atribuído ao Imperador, acima dos demais, permitindo dissolver a Câmara, nomear ministros e arbitrar crises políticas."], ["O que foi o parlamentarismo às avessas no Segundo Reinado?", "No Brasil imperial, o Imperador escolhia o chefe de gabinete antes da eleição, que depois assegurava a maioria parlamentar por meio do controle do processo eleitoral."], ["O que definiu a política dos governadores na Primeira República?", "Aliança entre o Presidente e as oligarquias estaduais dominantes: o governo federal não intervinha nos estados e estes garantiam apoio no Congresso."], ["O que era o coronelismo descrito por Victor Nunes Leal?", "Um compromisso entre o poder público enfraquecido e o poder privado local (coronéis), que trocavam votos de cabresto por favores e verbas estatais."], ["O que marcou o Estado Novo (1937-1945) na organização política?", "Centralização autoritária no Executivo, fechamento do Congresso, extinção de partidos e imposição de uma Constituição outorgada."], ["O que caracterizou a República de 1946?", "Redemocratização com sistema multipartidário nacional (PSD, UDN, PTB), voto secreto e alternância presidencial, mas sob frequentes crises institucionais."], ["O que foi o bipartidarismo do regime militar (1965-1979)?", "A imposição do AI-2 que extinguiu os partidos existentes e criou apenas a ARENA (governo) e o MDB (oposição consentida)."], ["Qual foi o sentido político da Constituição de 1988?", "Redemocratização ampla, fortalecimento do federalismo, expansão dos direitos sociais, restauração do Legislativo e autonomia do Judiciário e MP."], ["O que foi a Emenda da Reeleição (EC 16/1997)?", "Permitiu uma reeleição consecutiva para os chefes do Poder Executivo (Presidente, Governadores e Prefeitos)."]]}, {"id": 22, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Org. Política II: Federação", "subtitle": "Federalismo Brasileiro", "icon": "🗺️", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Quais são os entes federativos autônomos do Brasil segundo a CF/88?", "União, Estados, Distrito Federal e Municípios — todos dotados de autonomia política, administrativa e financeira, mas sem soberania própria."], ["Qual a peculiaridade do federalismo brasileiro quanto aos municípios?", "A CF/88 elevou os Municípios à condição de entes federativos plenos, criando um federalismo de três níveis (tríplice)."], ["O que diferencia federalismo centrípeto (por desagregação) de centrífugo (por agregação)?", "No brasileiro (desagregação), um Estado antes unitário descentralizou poder; no norte-americano (agregação), colônias independentes uniram-se em uma federação."], ["O que é federalismo cooperativo?", "Modelo em que União, estados e municípios compartilham competências materiais e receitas para executar políticas públicas integradas (saúde, educação)."], ["Como se estrutura a representação no Congresso Nacional brasileiro?", "Bicameralismo federativo incongruente: Câmara dos Deputados representa o povo (proporcional) e Senado representa os estados e DF (igualitário: 3 por ente)."], ["O que é a repartição constitucional de receitas tributárias?", "Mecanismo de transferências (como FPE e FPM) que redistribui recursos federais para reduzir desigualdades regionais e garantir autonomia aos entes."], ["O que é o federalismo assimétrico?", "Reconhecimento de diferenças econômicas, sociais ou geográficas entre entes federativos, justificando tratamento fiscal ou institucional diferenciado."], ["O que é a intervenção federal no Brasil?", "Medida excepcional e temporária em que a União afasta momentaneamente a autonomia de um estado ou do DF para preservar a integridade federativa ou ordem constitucional."], ["Por que o Senado brasileiro é considerado um dos mais fortes do mundo?", "Porque tem poderes legislativos simétricos aos da Câmara e competências privativas relevantes, como sabatinar autoridades e julgar impeachment."]]}, {"id": 23, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Org. Política III: Executivo", "subtitle": "Presidencialismo de Coalizão", "icon": "🏢", "color": "#fbbf24", "shadow": "#b45309", "cards": [["Quem cunhou o conceito 'presidencialismo de coalizão'?", "O cientista político Sérgio Abranches, em 1988, ao analisar a combinação entre presidencialismo forte, federalismo e multipartidarismo fragmentado."], ["Quais os três eixos do desenho institucional de Sérgio Abranches?", "Representação proporcional de lista aberta, federalismo robusto e presidencialismo com amplos poderes de agenda."], ["O que são ferramentas de gestão de coalizão do Presidente brasileiro?", "Distribuição de ministérios, nomeação de cargos de confiança, apoio em projetos de interesse e liberação de emendas parlamentares."], ["O que explica a alta taxa histórica de aprovação de projetos do Executivo no Brasil (Figueiredo e Limongi)?", "A combinação entre poderes de agenda do Executivo (MPs, urgência, iniciativa privativa) e a organização centralizada do Congresso via colégio de líderes."], ["O que é o orçamento impositivo no Brasil?", "Regra constitucional que tornou obrigatória a execução de determinadas emendas parlamentares (individuais e de bancada), reduzindo a discricionariedade do Executivo."], ["O que caracteriza as emendas de bancada estadual?", "Emendas orçamentárias apresentadas coletivamente por deputados e senadores de um mesmo estado ou do DF para obras e projetos estruturantes."], ["Qual o papel da Casa Civil na coordenação governamental?", "Articular a agenda do Executivo, coordenar ministérios e conduzir a relação política e legislativa com o Congresso Nacional."], ["O que é o presidencialismo de coalizão em sua versão de minoria?", "Situação em que o Presidente não controla maioria estável na Câmara e precisa negociar votações caso a caso, elevando custos políticos e instabilidade."], ["Qual o efeito da reeleição presidencial sobre o ciclo político-econômico?", "Pode incentivar expansão fiscal ou gastos com maior visibilidade eleitoral em anos próximos ao pleito."]]}, {"id": 24, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Org. Política IV: Congresso", "subtitle": "Organização Legislativa", "icon": "⚖️", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Qual o papel do Colégio de Líderes na Câmara e no Senado?", "Órgão de coordenação política que reúne líderes partidários para definir a pauta de votações, negociar urgências e conduzir encaminhamentos."], ["O que é a Mesa Diretora das Casas Legislativas?", "Órgão colegiado eleito pelos parlamentares que dirige os trabalhos legislativos e a administração interna da Câmara ou do Senado."], ["O que é o poder de pauta do Presidente da Câmara dos Deputados?", "Prerrogativa de decidir quais projetos entram na ordem do dia e se pedidos de impeachment serão recebidos ou arquivados."], ["O que é a tramitação em caráter conclusivo nas comissões?", "Processo em que um projeto é votado apenas nas comissões temáticas, dispensando o Plenário, salvo se houver recurso de fração mínima de parlamentares."], ["O que são sessões conjuntas do Congresso Nacional?", "Reuniões simultâneas de deputados e senadores, presididas pelo Presidente do Senado, para deliberar sobre vetos presidenciais e leis orçamentárias."], ["O que é a obstrução parlamentar?", "Tática regimental usada por minorias para atrasar votações, exigir negociação ou registrar posição política diante de uma pauta."], ["Qual o papel do Tribunal de Contas da União (TCU) na organização política?", "Órgão técnico de controle externo que auxilia o Congresso Nacional na fiscalização contábil, financeira, orçamentária e patrimonial da União."], ["Qual a importância do Registro e Redação Parlamentar para a democracia?", "Garante fidedignidade às notas taquigráficas, publicidade oficial, segurança jurídica na interpretação das leis e preservação da memória legislativa."]]}, {"id": 25, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Org. Política V: Controle", "subtitle": "Judiciário, MP e Accountability", "icon": "🔨", "color": "#facc15", "shadow": "#a16207", "cards": [["O que diferencia o modelo de Ministério Público brasileiro após a CF/88?", "Ganhou autonomia funcional e administrativa, não pertencendo a nenhum dos três Poderes, atuando como fiscal da lei e defensor da ordem jurídica e direitos coletivos."], ["O que é a judicialização da megapolítica?", "Envolvimento direto de cortes constitucionais em questões centrais da política nacional, como eleições, impeachment e crises entre Poderes."], ["O que é o Conselho Nacional de Justiça (CNJ)?", "Órgão de controle administrativo, financeiro e disciplinar do Poder Judiciário criado pela Emenda Constitucional 45/2004."], ["O que é o controle social (accountability societal)?", "Fiscalização do Estado exercida por cidadãos, imprensa, ONGs, universidades e movimentos sociais, por meio de transparência e mobilização."], ["Qual a importância da Lei de Acesso à Informação (LAI)?", "Consolida a publicidade como regra e o sigilo como exceção, permitindo que qualquer cidadão solicite dados públicos e reforce o controle social."], ["O que é o Ministério Público junto aos Tribunais de Contas?", "Órgão especial que atua na fiscalização das contas públicas e da legalidade dos atos administrativos submetidos aos Tribunais de Contas."], ["O que é a cooperação institucional entre CGU, TCU, PF e MP?", "Articulação entre órgãos de controle interno, externo e persecução penal para prevenir e combater corrupção e má gestão pública."], ["O que caracteriza o ativismo judicial no Brasil contemporâneo?", "Interpretação expansiva de normas constitucionais pelo Judiciário para suprir omissões legislativas ou redefinir políticas públicas."]]}, {"id": 26, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Política BR I: Sociedade", "subtitle": "Polarização e Opinião Pública", "icon": "📱", "color": "#f59e0b", "shadow": "#92400e", "cards": [["O que é polarização afetiva na política contemporânea?", "Fenômeno em que eleitores passam a nutrir rejeição emocional e hostilidade pessoal contra adversários políticos, além de divergências ideológicas."], ["Como os algoritmos das redes sociais influenciam o debate público?", "Priorizam engajamento emocional, favorecem câmaras de eco e bolhas informacionais, amplificando discursos extremos e reduzindo o diálogo."], ["O que é desinformação política (fake news) em contraste com erro jornalístico?", "Desinformação envolve fabricação ou distorção intencional de fatos para enganar, polarizar ou influenciar decisões eleitorais."], ["O que caracteriza o populismo contemporâneo na Ciência Política?", "Retórica que divide a sociedade entre 'o povo puro' e 'uma elite corrupta', apresentando o líder como intérprete único da vontade popular."], ["O que é a crise da mídia tradicional e a fragmentação da esfera pública?", "Perda do monopólio informativo de jornais e emissoras diante da ascensão de canais digitais diretos, influenciadores e aplicativos de mensagens."], ["O que é o antipetismo e o antibolsonarismo na análise eleitoral brasileira?", "Identidades políticas negativas que organizam grande parte do voto no Brasil contemporâneo mais pela rejeição a um campo do que pela adesão programática."], ["O que é o voto evangélico e sua importância nas eleições brasileiras?", "Segmento demográfico crescente que atua como bloco eleitoral relevante em pautas de valores, família e representação parlamentar (bancada evangélica)."], ["O que significa a 'pauta de costumes' no debate legislativo brasileiro?", "Conjunto de temas morais, culturais e comportamentais que mobilizam alta carga emocional e frequentemente sobrepõem-se a debates econômicos."]]}, {"id": 27, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Política BR II: Economia", "subtitle": "Desafios e Reformas", "icon": "📊", "color": "#fbbf24", "shadow": "#b45309", "cards": [["Qual o objetivo central do arcabouço fiscal aprovado em substituição ao teto de gastos?", "Conciliar sustentabilidade da dívida pública com alguma flexibilidade de crescimento das despesas primárias vinculada à evolução das receitas."], ["O que visa a reforma tributária sobre o consumo no Brasil (EC 132/2023)?", "Simplificar tributos sobre bens e serviços criando um IVA dual (CBS federal e IBS subnacional), reduzindo cumulatividade e guerra fiscal."], ["O que é o orçamento secreto (emendas de relator) e qual foi o desfecho no STF?", "Alocações orçamentárias sem identificação transparente do parlamentar beneficiado; o STF declarou a prática inconstitucional por violar a transparência e a impessoalidade."], ["O que são políticas de transferência de renda condicionada?", "Programas (como o Bolsa Família) que combinam alívio imediato da pobreza com exigências em saúde e educação para interromper a desigualdade intergeracional."], ["O que é o desafio da transição demográfica no Brasil?", "Envelhecimento acelerado da população, que pressiona sistemas previdenciários, saúde pública e exige maior produtividade da força de trabalho."], ["O que caracteriza a desindustrialização prematura no Brasil?", "Queda da participação da indústria de transformação no PIB antes que o país atingisse níveis elevados de renda per capita."], ["Qual o papel estratégico do agronegócio e das commodities na economia política brasileira?", "Garantem superávit comercial e arrecadação, mas ampliam debates sobre agregação de valor, sustentabilidade ambiental e influência parlamentar."], ["O que é a transição energética e por que o Brasil tem vantagem comparativa?", "Migração de fontes fósseis para renováveis; o Brasil se destaca por matriz elétrica majoritariamente limpa, biocombustíveis e potencial solar e eólico."]]}, {"id": 28, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Internacional I: Ordem", "subtitle": "Geopolítica e Multilateralismo", "icon": "🌍", "color": "#d4af37", "shadow": "#7c580f", "cards": [["O que caracteriza a transição da unipolaridade para a multipolaridade global?", "Declínio relativo da hegemonia exclusiva dos Estados Unidos após a Guerra Fria e ascensão de múltiplos polos de poder, especialmente a China."], ["O que é a competição estratégica EUA–China?", "Rivalidade sistêmica que envolve comércio, tecnologia (semicondutores, IA), cadeias de suprimentos, influência geopolítica e governança global."], ["O que significa desglobalização seletiva (friendshoring / nearshoring)?", "Reorganização das cadeias produtivas globais para países aliados ou geograficamente próximos, reduzindo vulnerabilidades geopolíticas."], ["Qual o objetivo da expansão recente do BRICS?", "Ampliar o peso econômico e diplomático do Sul Global, diversificar parcerias estratégicas e propor reformas nas instituições financeiras internacionais."], ["O que é o conceito de Sul Global na política internacional contemporânea?", "Agrupamento geopolítico de países em desenvolvimento que defendem maior voz na governança global, combate à desigualdade e desenvolvimento sustentável."], ["Por que o Conselho de Segurança da ONU enfrenta críticas recorrentes?", "Por refletir o equilíbrio de poder de 1945 e pelo poder de veto dos cinco membros permanentes (EUA, Rússia, China, França e Reino Unido)."], ["O que é a guerra híbrida nas relações internacionais?", "Combinação de ações militares convencionais com ataques cibernéticos, desinformação, pressão energética e sanções econômicas."], ["Qual o impacto da inteligência artificial na geopolítica contemporânea?", "Transformou dados, chips avançados e regulação algorítmica em ativos centrais de soberania, defesa e competitividade econômica."]]}, {"id": 29, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Internacional II: Conflitos", "subtitle": "Crises e Segurança Global", "icon": "🕊️", "color": "#facc15", "shadow": "#a16207", "cards": [["Quais os impactos geopolíticos globais da guerra na Ucrânia?", "Revitalização da OTAN, crise energética na Europa, sanções econômicas à Rússia e choques nos mercados globais de alimentos e fertilizantes."], ["O que caracteriza o agravamento das tensões no Oriente Médio?", "Instabilidade regional envolvendo o conflito israelense-palestino, atores estatais e não estatais e riscos a rotas marítimas estratégicas."], ["Qual o papel das sanções econômicas na política internacional?", "Instrumento coercitivo usado por potências ou blocos para pressionar Estados sem recurso direto à guerra armada, ainda que com efeitos colaterais globais."], ["O que é securitização nas Relações Internacionais (Escola de Copenhague)?", "Processo pelo qual um tema (como migração, clima ou cibersegurança) é apresentado como ameaça existencial para justificar medidas excepcionais."], ["O que é a crise migratória e de refugiados contemporânea?", "Aumento histórico de deslocamentos forçados por guerras, perseguições, crises econômicas e eventos climáticos extremos."], ["Por que a cibersegurança tornou-se tema central de soberania nacional?", "Porque infraestruturas críticas (energia, finanças, saúde e eleições) são vulneráveis a ataques digitais estatais e criminosos."], ["O que é o conceito de soft power (Joseph Nye)?", "Capacidade de um Estado influenciar outros por meio da atração cultural, valores políticos e diplomacia, em vez de coerção militar (hard power)."], ["O que é a diplomacia presidencial na política externa?", "Engajamento direto do Chefe de Estado em negociações internacionais, cúpulas e visitas bilaterais para projetar interesses nacionais."]]}, {"id": 30, "module": 2, "moduleName": "Módulo II", "moduleTopics": "Tópicos 6–8: Partidos, Org. Política BR & Geopolítica", "title": "Brasil no Mundo", "subtitle": "Clima, Comércio e Integração", "icon": "🌱", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Quais os princípios constitucionais das relações internacionais do Brasil (art. 4º da CF/88)?", "Independência nacional, prevalência dos direitos humanos, autodeterminação dos povos, não intervenção, igualdade entre Estados e solução pacífica dos conflitos."], ["O que significa a tradição de multilateralismo e universalismo na diplomacia brasileira?", "Preferência por foros internacionais para negociar regras globais e manutenção de relações diplomáticas amplas com países de diferentes blocos."], ["Qual a importância da agenda climática e da Amazônia na política externa do Brasil?", "A preservação ambiental e o combate ao desmatamento influenciam acordos comerciais, financiamento verde, imagem internacional e liderança em cúpulas climáticas."], ["O que é o Acordo Mercosul–União Europeia e quais os principais pontos de atrito?", "Tratado de livre comércio entre os dois blocos cujos debates envolvem regras ambientais, acesso a mercados agrícolas, compras públicas e proteção industrial."], ["Qual o papel do Mercosul na política regional brasileira?", "Bloco de integração sul-americana voltado à cooperação comercial, política e aduaneira, enfrentando desafios de assimetrias e divergências ideológicas."], ["O que significa 'não alinhamento ativo' na política externa brasileira?", "Estratégia pragmática de manter autonomia e dialogar tanto com potências ocidentais quanto com China e o Sul Global, buscando interesses nacionais."], ["Qual a relevância do G20 como foro de governança global para o Brasil?", "Reúne as maiores economias do mundo para discutir estabilidade financeira, tributação global, combate à fome e transição energética."], ["Por que a bioeconomia amazônica é vista como ativo estratégico contemporâneo?", "Permite conciliar conservação da floresta em pé, geração de renda sustentável, pesquisa biotecnológica e protagonismo internacional do Brasil."], ["Qual o papel da cooperação Sul-Sul na política externa brasileira?", "Fortalecer parcerias técnicas, comerciais e diplomáticas entre países em desenvolvimento, promovendo autonomia estratégica e desenvolvimento compartilhado."]]}, {"id": 31, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Estado I: Elementos", "subtitle": "Teoria do Estado", "icon": "👑", "color": "#fbbf24", "shadow": "#b45309", "cards": [["Quais são os três elementos constitutivos clássicos do Estado moderno?", "Povo (elemento humano), território (base geográfica delimitada) e poder soberano (governo dotado de soberania interna e externa)."], ["Como Max Weber define o Estado moderno?", "Uma comunidade humana que reivindica com sucesso o monopólio do uso legítimo da força física dentro de um determinado território."], ["Qual a diferença entre povo, população e nação?", "Povo é o conjunto de cidadãos com vínculo jurídico-político ao Estado; população é o critério demográfico (habitantes); nação é uma comunidade unida por laços históricos, culturais e identitários."], ["O que significa soberania interna e soberania externa?", "Soberania interna é a supremacia do poder estatal sobre quaisquer outras autoridades em seu território; externa é a independência e igualdade jurídica perante outros Estados."], ["O que caracteriza a teoria organicista do Estado?", "Compara o Estado a um organismo vivo, no qual os indivíduos e instituições exercem funções interdependentes voltadas à preservação do todo."], ["Qual a diferença entre Estado de Direito e Estado Legal?", "O Estado Legal apenas se submete às leis que ele mesmo cria; o Estado de Direito submete-se a uma Constituição superior, garantindo direitos fundamentais e separação de Poderes."], ["O que define o Estado Democrático de Direito?", "A síntese entre o império da lei constitucional, a soberania popular, a proteção dos direitos humanos e a busca por justiça social."], ["O que é o Estado patrimonialista segundo a sociologia política?", "Modelo em que não há separação clara entre o patrimônio público e os bens privados do governante, gerando personalismo e apropriação estatal."], ["O que é o Estado burocrático-racional descrito por Max Weber?", "Estrutura impessoal regida por normas escritas, hierarquia definida, competência técnica, profissionalização e separação entre cargo e pessoa."], ["Qual a diferença entre Estado, Governo e Administração Pública?", "Estado é a entidade política permanente; Governo é a direção política transitória; Administração Pública é o aparato técnico-administrativo que executa políticas."]]}, {"id": 32, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Estado II: Contrato", "subtitle": "Teorias Contratualistas", "icon": "📜", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Qual o objetivo central das teorias contratualistas?", "Explicar a origem e a legitimidade do Estado e da autoridade política a partir de um pacto ou contrato social racional entre indivíduos."], ["Como Thomas Hobbes descreve o estado de natureza?", "Um estado de guerra de todos contra todos, marcado pela insegurança permanente, no qual a vida é 'solitária, pobre, sórdida, embrutecida e curta'."], ["Qual o papel do Leviatã na teoria política de Hobbes?", "Poder soberano absoluto criado pelo contrato social para garantir paz, segurança e ordem, concentrando a força em troca da renúncia à autotutela."], ["Como John Locke concebe o estado de natureza?", "Um estado de liberdade e igualdade relativa, regido pela lei natural, mas inconveniente pela falta de um juiz imparcial para proteger direitos naturais."], ["Quais são os direitos naturais inalienáveis em John Locke?", "Vida, liberdade e propriedade (incluindo os frutos do trabalho individual)."], ["O que justifica o direito de resistência em John Locke?", "A quebra do contrato social pelo governante quando este viola os direitos naturais dos cidadãos ou atua de modo tirânico."], ["O que é a vontade geral segundo Jean-Jacques Rousseau?", "A vontade coletiva orientada exclusivamente para o bem comum, distinta da simples soma das vontades particulares (vontade de todos)."], ["Qual a principal diferença entre a soberania em Hobbes e em Rousseau?", "Em Hobbes, a soberania é transferida a um governante absoluto; em Rousseau, é inalienável, indivisível e permanece no povo."], ["Como o contratualismo influenciou as Constituições modernas?", "Forneceu a base filosófica para o constitucionalismo, a limitação do poder estatal, a soberania popular e os direitos individuais."]]}, {"id": 33, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Estados Nacionais I", "subtitle": "Formação Histórica", "icon": "🏰", "color": "#facc15", "shadow": "#a16207", "cards": [["Qual o marco histórico tradicional do surgimento do sistema moderno de Estados?", "A Paz de Vestfália (1648), que consolidou o princípio da soberania territorial e da não intervenção entre Estados europeus."], ["Que fatores impulsionaram a centralização política do absolutismo europeu?", "Declínio do feudalismo, expansão comercial e burguesa, necessidade de exércitos permanentes, burocracia fiscal unificada e guerras dinásticas."], ["Qual o papel da tributação na formação dos Estados nacionais (Charles Tilly)?", "Segundo a célebre tese de Tilly, 'a guerra fez o Estado e o Estado fez a guerra': conflitos exigiram impostos regulares e aparelhos administrativos estáveis."], ["O que significou a unificação jurídica e monetária nos Estados modernos?", "Substituição de leis e moedas feudais fragmentadas por um ordenamento jurídico único, tribunais reais e moeda nacional."], ["Qual foi a aliança social típica da formação das monarquias absolutistas?", "Aproximação entre o Rei e a burguesia comercial emergente, ambos interessados na superação da fragmentação feudal e da nobreza local."], ["O que caracteriza o Estado-nação em contraste com impérios dinásticos?", "A tentativa de fazer coincidir as fronteiras políticas do Estado com uma comunidade cultural, linguística e identitária compartilhada."], ["Como a Revolução Francesa (1789) transformou a ideia de Estado nacional?", "Deslocou a soberania do monarca para a Nação (cidadãos), consolidando o nacionalismo cívico e a igualdade jurídica."], ["O que foi o processo de unificação tardia de Itália e Alemanha no século XIX?", "Consolidação de Estados nacionais centralizados a partir de múltiplos reinos e principados fragmentados, impulsionada por nacionalismo e realpolitik."], ["Qual a importância da imprensa e da escolarização pública na construção nacional?", "Padronizaram línguas nacionais, difundiram símbolos e narrativas históricas comuns, criando o sentimento de 'comunidade imaginada' (Benedict Anderson)."]]}, {"id": 34, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Estados Nacionais II", "subtitle": "Soberania e Modelos", "icon": "🌐", "color": "#f59e0b", "shadow": "#92400e", "cards": [["O que caracteriza o Estado liberal clássico (século XIX)?", "Abstenção estatal na economia (laissez-faire), proteção às liberdades individuais, propriedade privada e igualdade apenas formal perante a lei."], ["O que marcou a transição do Estado liberal para o Estado de Bem-Estar Social?", "As crises econômicas (como 1929), as guerras mundiais e a pressão operária levaram o Estado a intervir na economia e garantir direitos sociais."], ["O que define o Estado keynesiano?", "Uso ativo de política fiscal e gasto público para sustentar demanda agregada, reduzir desemprego e estabilizar ciclos econômicos."], ["O que caracteriza o Estado regulador contemporâneo?", "Em vez de atuar diretamente como produtor estatal, o Estado estabelece regras, fiscaliza mercados e protege usuários por meio de agências reguladoras."], ["O que é o Estado plurinacional?", "Modelo constitucional que reconhece oficialmente a existência de diversas nações e povos originários com identidades e direitos coletivos próprios dentro de um mesmo Estado."], ["Como a globalização desafia a soberania estatal clássica?", "Pela circulação transnacional de capitais, dados, cadeias produtivas, crises climáticas e normas internacionais que limitam a autonomia isolada dos governos."], ["O que diferencia Estado unitário de Estado federal?", "No unitário, há um único centro de poder político soberano e autônomo; no federal, a autonomia política é constitucionalmente repartida entre governo central e entes regionais."], ["O que é o Estado falido (failed state) na Ciência Política?", "Estado que perde a capacidade básica de manter o monopólio legítimo da força, exercer controle territorial e prestar serviços públicos essenciais."], ["Qual o impacto da transição digital sobre a soberania dos Estados?", "A disputa por dados, infraestrutura em nuvem, semicondutores e regulação de plataformas criou a agenda da soberania digital."]]}, {"id": 35, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Brasil Colônia", "subtitle": "Formação do Estado BR", "icon": "⛵", "color": "#fbbf24", "shadow": "#b45309", "cards": [["Qual foi a lógica política da colonização portuguesa no Brasil?", "Exploração econômica voltada ao mercado externo (pacto colonial), baseada em grande propriedade monocultora e trabalho escravizado."], ["O que foram as Capitanias Hereditárias (1534)?", "Tentativa inicial da Coroa portuguesa de descentralizar a colonização e a defesa do território transferindo lotes a donatários privados."], ["Por que o Governo-Geral foi criado em 1548?", "Para centralizar a administração colonial, coordenar a defesa, ampliar a arrecadação e compensar o fracasso da maioria das capitanias."], ["Qual o papel das Câmaras Municipais no período colonial?", "Eram os principais órgãos de poder local, controladas pelos 'homens bons' (grandes proprietários), exercendo funções administrativas, fiscais e judiciais."], ["Qual a importância da vinda da Família Real portuguesa em 1808?", "Transferiu a sede do Império para o Rio de Janeiro, criando tribunais, ministérios, imprensa régia, Banco do Brasil e elevando o Brasil à condição de Reino Unido."], ["O que significou a abertura dos portos às nações amigas (1808)?", "Rompeu o monopólio comercial do pacto colonial e integrou economicamente o Brasil ao comércio internacional, sobretudo britânico."], ["Por que a Independência do Brasil (1822) foi considerada conservadora?", "Foi conduzida pelo próprio herdeiro da dinastia portuguesa (D. Pedro I), preservando a monarquia, a unidade territorial e a estrutura escravista."], ["O que diferencia o processo de independência brasileiro do hispano-americano?", "O Brasil manteve a unidade territorial sob regime monárquico; a América espanhola fragmentou-se em diversas repúblicas."], ["Qual a herança patrimonialista do período colonial na formação estatal?", "A confusão entre interesses públicos e privados, a forte dependência do Estado em relação às elites agrárias e o acesso privilegiado a cargos."], ["O que foram as Ordenações Filipinas no Brasil colonial e imperial?", "Conjunto de leis portuguesas que vigoraram no Brasil por séculos, estruturando o direito civil, penal e processual até a codificação nacional."]]}, {"id": 36, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Império (1822-1889)", "subtitle": "Estado Imperial Brasileiro", "icon": "🏛️", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Como foi elaborada a Constituição de 1824?", "Foi outorgada (imposta) por D. Pedro I após a dissolução da Assembleia Constituinte de 1823."], ["Qual a singularidade do Poder Moderador na Constituição de 1824?", "Quarto poder privativo do Imperador, acima do Executivo, Legislativo e Judiciário, permitindo dissolver a Câmara e nomear ministros."], ["Qual a forma de Estado adotada no Império brasileiro?", "Estado unitário centralizado, dividido em províncias cujos presidentes eram nomeados pelo governo central."], ["O que foi o Ato Adicional de 1834?", "Reforma constitucional que criou as Assembleias Legislativas provinciais, extinguiu o Conselho de Estado e instituiu a Regência Una."], ["O que foi a Lei Interpretativa do Ato Adicional (1840)?", "Reverteu parte da descentralização regencial, reforçando novamente o controle do poder central sobre as províncias."], ["Qual o papel da Guarda Nacional criada em 1831?", "Força armada formada por proprietários rurais e elites locais para conter revoltas e garantir a ordem interna — origem histórica do coronelismo."], ["Por que a estabilidade política do Segundo Reinado apoiou-se no Estado escravista?", "A elite cafeeira e açucareira sustentava o trono em troca da manutenção da ordem social, da unidade territorial e da proteção ao regime escravocrata."], ["O que significou a criação do cargo de Presidente do Conselho de Ministros (1847)?", "Estruturou o chamado 'parlamentarismo às avessas', no qual o gabinete respondia tanto ao Imperador quanto à Câmara."], ["Quais os três pilares que desgastaram e levaram à queda do Império em 1889?", "A questão militar, a questão religiosa e a questão abolicionista (perda de apoio dos grandes proprietários após a Lei Áurea)."]]}, {"id": 37, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "República & Vargas", "subtitle": "1889 a 1945", "icon": "⚙️", "color": "#facc15", "shadow": "#a16207", "cards": [["Quais as mudanças estruturais da Constituição de 1891?", "Instituiu a República, o presidencialismo, o federalismo, a separação entre Igreja e Estado e o bicameralismo."], ["Qual a principal característica do federalismo na Primeira República (1889-1930)?", "Federalismo altamente descentralizado e oligárquico, dominado pelos estados mais ricos (especialmente São Paulo e Minas Gerais)."], ["O que foi a Revolução de 1930 na formação do Estado brasileiro?", "Rompeu a hegemonia das oligarquias cafeeiras e iniciou um ciclo de centralização estatal, industrialização e intervenção econômica."], ["Qual foi o papel do DASP (Departamento Administrativo do Serviço Público)?", "Criado em 1938, introduziu os primeiros esforços sistemáticos de reforma burocrática, mérito e concurso público no Estado brasileiro."], ["O que marcou a Constituição de 1934?", "Incorporou direitos trabalhistas, voto feminino, Justiça Eleitoral e maior intervenção estatal na ordem econômica e social."], ["O que caracterizou o Estado Novo (1937-1945)?", "Regime autoritário centralizador, fechamento do Congresso, nomeação de interventores nos estados e Constituição outorgada (Polaca)."], ["Qual a relevância do corporativismo varguista?", "Subordinou sindicatos de trabalhadores e empregadores ao controle do Ministério do Trabalho, combinando concessão de direitos com tutela estatal."], ["O que é a 'substituição de importações' iniciada no pós-1930?", "Estratégia estatal de fomentar a indústria nacional interna (como CSN e Vale) para reduzir a dependência de bens manufaturados importados."], ["Como a Era Vargas transformou a relação entre União e estados?", "Substituiu a autonomia oligárquica estadual por uma forte centralização administrativa, fiscal e política na União."]]}, {"id": 38, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Estado Contemporâneo", "subtitle": "1946 até a CF/88", "icon": "⚖️", "color": "#f59e0b", "shadow": "#92400e", "cards": [["O que caracterizou o Estado na República de 1946?", "Redemocratização, retorno da separação de Poderes, federalismo e expansão do Estado desenvolvimentista (ex.: Plano de Metas de JK)."], ["Qual a característica do Estado durante o Regime Militar (1964-1985)?", "Centralização autoritária no Executivo federal, restrição de liberdades políticas e modernização burocrático-econômica com forte presença estatal."], ["O que foi o Decreto-Lei 200/1967 na reforma administrativa?", "Buscou descentralizar a gestão por meio da administração indireta (autarquias, empresas públicas e sociedades de economia mista)."], ["Qual o principal sentido da Constituição de 1988 para o Estado brasileiro?", "Consolidou o Estado Democrático de Direito, ampliou direitos sociais e políticos, fortaleceu o federalismo e criou órgãos autônomos de controle."], ["O que significou a Reforma Gerencial do Estado nos anos 1990 (Bresser-Pereira)?", "Transição do modelo burocrático rígido para a gestão orientada a resultados, eficiência, privatizações e criação de agências reguladoras."], ["O que estabelece o princípio do federalismo cooperativo na CF/88?", "Compartilhamento de competências e recursos entre União, estados, DF e municípios para efetivar políticas públicas universais."], ["Por que o orçamento público e os órgãos de controle ganharam centralidade pós-1988?", "Para garantir responsabilidade fiscal, transparência, combate à corrupção e prestação de contas (accountability) democrática."], ["Qual a relevância do serviço público profissional para o Legislativo brasileiro?", "Assegura memória institucional, rigor técnico, impessoalidade e fidedignidade nos atos e registros parlamentares."], ["O que é o desafio da eficiência e da legitimidade no Estado contemporâneo?", "Equilibrar sustentabilidade fiscal, qualidade dos serviços públicos, transparência digital e participação cidadã."]]}, {"id": 39, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Voto I: Império/1ª Rep.", "subtitle": "História do Voto e Partidos", "icon": "🗳️", "color": "#fbbf24", "shadow": "#b45309", "cards": [["Como funcionava o voto na Constituição imperial de 1824?", "Era indireto (dois graus: votantes e eleitores), aberto (não secreto), masculino e censitário (exigia renda mínima anual)."], ["Quais grupos eram excluídos do direito de voto no Império?", "Mulheres, menores de idade, pessoas escravizadas, religiosos sob voto de obediência e cidadãos que não atingissem a renda mínima."], ["O que foram os dois grandes partidos do Segundo Reinado?", "Partido Conservador (saquaremas) e Partido Liberal (luzias), ambos representantes das elites agrárias e com pouca diferença social entre si."], ["O que significa a expressão 'nada mais parecido com um saquarema do que um luzia no poder'?", "Aponta que conservadores e liberais alternavam-se no governo sem promover reformas sociais profundas, divergindo mais no acesso ao poder."], ["O que estabeleceu a Lei Saraiva (1881)?", "Tornou a eleição direta, manteve o voto censitário e instituiu a proibição do voto dos analfabetos — reduzindo drasticamente o eleitorado brasileiro."], ["Por que o voto permaneceu restrito na Primeira República (1889-1930)?", "A CF/1891 aboliu o voto censitário, mas manteve o voto aberto, a exclusão de mulheres e analfabetos, permitindo amplas fraudes."], ["O que eram os Partidos Republicanos Estaduais (PRP, PRM etc.)?", "Legendas regionalizadas e sem caráter nacional que dominavam a política de cada estado durante a República Velha."], ["O que era a 'eleição a bico de pena' na Primeira República?", "Prática fraudulenta em que mesas eleitorais falsificavam atas e inventavam resultados favoráveis aos chefes políticos locais."], ["Qual era o papel da Comissão de Verificação de Poderes no Congresso da 1ª República?", "Aprovar ou anular diplomas de deputados eleitos (prática conhecida como 'degola'), eliminando oposicionistas do Legislativo."]]}, {"id": 40, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Voto II: 1932 a 1964", "subtitle": "Justiça Eleitoral e 1946", "icon": "📋", "color": "#d4af37", "shadow": "#7c580f", "cards": [["Quais foram as três grandes inovações do Código Eleitoral de 1932?", "Voto secreto, voto feminino e criação da Justiça Eleitoral para organizar, fiscalizar e julgar as eleições."], ["Quando o voto feminino passou a ser plenamente obrigatório no Brasil?", "Consolidado constitucionalmente em 1934 (para mulheres que exerciam função pública remunerada) e generalizado de forma plena em 1946."], ["O que foi o sistema de partidos nacionais criado em 1945-1946?", "Pela primeira vez no Brasil, os partidos passaram a ter caráter nacional, liderados por PSD, UDN e PTB."], ["Qual era a base social e política do PSD na República de 1946?", "Partido de centro-conservador ligado a antigas elites rurais, governadores e estrutura burocrática herdada do Estado Novo."], ["Qual era a base social e ideológica da UDN?", "Partido de oposição ao varguismo, defensor do liberalismo econômico, moralismo administrativo e forte apoio em setores urbanos médios."], ["Qual era o perfil do PTB (Partido Trabalhista Brasileiro)?", "Criado a partir dos sindicatos ligados ao Ministério do Trabalho varguista, com base operária urbana e plataforma nacional-trabalhista."], ["O que ocorreu com o Partido Comunista Brasileiro (PCB) em 1947?", "Teve seu registro cassado pela Justiça Eleitoral no contexto da Guerra Fria, voltando à ilegalidade."], ["O que foi o voto proporcional adotado amplamente na República de 1946?", "Sistema eleitoral para deputados e vereadores que distribui cadeiras proporcionalmente aos votos recebidos pelos partidos."], ["O que gerou a instabilidade partidária no final da República de 1946?", "Fragmentação crescente, polarização ideológica, ausência de disciplina partidária rígida e crises recorrentes entre Executivo e Legislativo."]]}, {"id": 41, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Voto III: 1964 a 1985", "subtitle": "Bipartidarismo Militar", "icon": "🛡️", "color": "#facc15", "shadow": "#a16207", "cards": [["O que determinou o Ato Institucional nº 2 (AI-2) de 1965?", "Extinguiu todos os partidos políticos existentes desde 1945 e impôs eleições indiretas para Presidente da República."], ["Quais os dois partidos criados após o AI-2 no bipartidarismo brasileiro?", "ARENA (Aliança Renovadora Nacional, governista) e MDB (Movimento Democrático Brasileiro, oposição consentida)."], ["Como eram realizadas as eleições presidenciais no regime militar?", "De forma indireta, por meio de um Colégio Eleitoral controlado pela base governista."], ["O que foi o 'Pacote de Abril' de 1977?", "Conjunto de medidas casuísticas que criou os 'senadores biônicos' (eleitos indiretamente) e alterou regras de representação para conter o crescimento do MDB."], ["O que foi a sublegenda criada durante o regime militar?", "Permitia que o mesmo partido lançasse até três candidatos em eleições majoritárias, somando seus votos para evitar cisões na ARENA."], ["Qual foi o objetivo político da Reforma Partidária de 1979?", "Extinguir o bipartidarismo (ARENA e MDB) para fragmentar a oposição em múltiplos partidos e viabilizar a abertura 'lenta, gradual e segura'."], ["Quais os principais partidos surgidos com a reforma de 1979?", "PDS (sucessor da ARENA), PMDB (sucessor do MDB), PT, PDT, PTB e PP."], ["O que foi o movimento das Diretas Já (1983-1984)?", "Grande mobilização popular nacional em favor da Emenda Dante de Oliveira, que propunha o retorno das eleições diretas para Presidente."], ["Qual foi o resultado da eleição presidencial de 1985 no Colégio Eleitoral?", "Vitória da chapa Tancredo Neves / José Sarney (Aliança Democrática), encerrando o ciclo de governos militares."]]}, {"id": 42, "module": 3, "moduleName": "Módulo III", "moduleTopics": "Tópicos 9–11: Teoria do Estado, Formação BR & História do Voto", "title": "Voto IV: 1985 a Hoje", "subtitle": "Democracia e Urna Eletrônica", "icon": "✨", "color": "#f59e0b", "shadow": "#92400e", "cards": [["Quais as grandes expansões do direito de voto promovidas entre 1985 e 1988?", "A EC 25/1985 devolveu o voto aos analfabetos (facultativo) e a CF/88 estendeu o voto facultativo aos jovens de 16 e 17 anos."], ["O que estabeleceu o art. 17 da CF/88 sobre os partidos políticos?", "Liberdade de criação, fusão e extinção, desde que respeitados o regime democrático, o caráter nacional e a prestação de contas à Justiça Eleitoral."], ["Qual foi o impacto da urna eletrônica implantada no Brasil em 1996?", "Eliminou fraudes clássicas de contagem manual, acelerou a apuração nacional e reduziu drasticamente votos brancos e nulos por erro de preenchimento."], ["Qual o objetivo do plebiscito de 1993 previsto no ADCT?", "Permitir ao eleitorado escolher entre República ou Monarquia e entre Presidencialismo ou Parlamentarismo (venceram República e Presidencialismo)."], ["O que mudou com a Emenda da Reeleição (EC 16/1997)?", "Autorizou uma reeleição consecutiva para Presidente, Governadores e Prefeitos."], ["O que estabeleceu a proibição de coligações em eleições proporcionais (EC 97/2017)?", "Impediu partidos de se unirem apenas para somar votos nas eleições de deputados e vereadores, reduzindo distorções de representação."], ["O que é a cláusula de desempenho progressiva introduzida pela EC 97/2017?", "Condiciona o acesso ao Fundo Partidário e à propaganda gratuita em rádio/TV ao alcance de percentuais mínimos de votos ou cadeiras."], ["Como a proibição do financiamento empresarial de campanhas (2015) alterou as eleições?", "Aumentou o papel central do financiamento público (Fundo Partidário e Fundo Eleitoral/FEFC) e de doações de pessoas físicas."], ["Qual o papel das cotas de gênero e ações afirmativas eleitorais no Brasil?", "Promover maior participação política de mulheres e pessoas negras por meio de percentuais mínimos de candidaturas e recursos de campanha."]]}];
+    const STORAGE_KEY = "cienciapol_futurista_gold_v1";
+    const TOTAL_CARDS = 360;
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      xp: 0,
+      streak: 1,
+      lastStudyDate: new Date().toISOString().slice(0, 10),
+      mastered: {},
+      reviewQueue: [],
+      light: false,
+      sound: true,
+      cpfMasked: "***.456.789-**"
+    };
+
+    let activeModule = 0;
+    let searchQuery = "";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function maskCPF(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (digits.length === 11) {
+        return "***." + digits.slice(3, 6) + "." + digits.slice(6, 9) + "-**";
+      }
+      return "***.456.789-**";
+    }
+
+    function renderWatermark() {
+      const wm = document.getElementById("watermark");
+      wm.innerHTML = "";
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement("span");
+        s.textContent = "CPF: " + state.cpfMasked + " • USO PESSOAL";
+        wm.appendChild(s);
+      }
+    }
+
+    function playTone(freq, duration, type = "sine") {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.07, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function updateStreakOnAction() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastStudyDate !== today) {
+        const prev = new Date(state.lastStudyDate);
+        const curr = new Date(today);
+        const diff = Math.round((curr - prev) / 86400000);
+        state.streak = diff === 1 ? state.streak + 1 : 1;
+        state.lastStudyDate = today;
+      }
+    }
+
+    function getAllCards() {
+      const all = [];
+      BLOCKS.forEach(b => {
+        b.cards.forEach((c, idx) => {
+          all.push({
+            id: `${b.id}-${idx}`,
+            blockId: b.id,
+            blockTitle: b.title,
+            module: b.module,
+            q: c[0],
+            a: c[1]
+          });
+        });
+      });
+      return all;
+    }
+
+    function updateStats() {
+      const masteredCount = Object.keys(state.mastered).length;
+      const pct = ((masteredCount / TOTAL_CARDS) * 100).toFixed(1);
+      const level = Math.floor(state.xp / 200) + 1;
+      document.getElementById("levelVal").textContent = level;
+      document.getElementById("xpVal").textContent = state.xp;
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("masteredVal").textContent = masteredCount;
+      document.getElementById("pendingCount").textContent = state.reviewQueue.length;
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+      document.getElementById("themeBtn").textContent = state.light ? "🌙" : "☀️";
+      document.body.classList.toggle("light", !!state.light);
+    }
+
+    function renderTrail() {
+      const trail = document.getElementById("trail");
+      trail.innerHTML = "";
+      const pattern = ["center", "mid-right", "right", "mid-right", "center", "mid-left", "left", "mid-left"];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = BLOCKS.filter(b => {
+        if (activeModule !== 0 && b.module !== activeModule) return false;
+        if (!q) return true;
+        return (
+          b.title.toLowerCase().includes(q) ||
+          b.subtitle.toLowerCase().includes(q) ||
+          b.moduleTopics.toLowerCase().includes(q) ||
+          b.cards.some(c => c[0].toLowerCase().includes(q) || c[1].toLowerCase().includes(q))
+        );
+      });
+
+      if (!filtered.length) {
+        trail.innerHTML = `<div style="padding:40px; text-align:center; color:var(--muted); font-weight:700;">Nenhum bloco encontrado para "${searchQuery}".</div>`;
+        return;
+      }
+
+      let lastMod = null;
+      filtered.forEach((b, i) => {
+        if (b.module !== lastMod) {
+          const banner = document.createElement("div");
+          banner.className = "module-banner";
+          banner.innerHTML = `<strong>${b.moduleName}</strong><span>${b.moduleTopics}</span>`;
+          trail.appendChild(banner);
+          lastMod = b.module;
+        }
+        const row = document.createElement("div");
+        row.className = "node-row " + pattern[i % pattern.length];
+        const done = b.cards.filter((_, idx) => state.mastered[`${b.id}-${idx}`]).length;
+        const pct = Math.round((done / b.cards.length) * 100);
+        row.innerHTML = `
+          <div class="node-wrap">
+            <button class="node-btn" style="background:linear-gradient(145deg, ${b.color}, ${b.shadow}); box-shadow:0 7px 0 ${b.shadow}, 0 0 22px rgba(212,175,55,0.28);" data-block="${b.id}">
+              ${b.icon}
+              <span class="node-badge">${b.id}</span>
+            </button>
+            <div class="node-label">${b.title}</div>
+            <div class="node-sub">${b.subtitle}</div>
+            <div class="node-meta">${done}/${b.cards.length} • ${pct}%</div>
+          </div>
+        `;
+        row.querySelector("button").addEventListener("click", () => startBlock(b.id));
+        trail.appendChild(row);
+      });
+    }
+
+    let session = { title: "", cards: [], index: 0, flipped: false };
+
+    function openSession(title, cards) {
+      if (!cards.length) {
+        alert("Nenhum card disponível nesta seleção.");
+        return;
+      }
+      session = { title, cards, index: 0, flipped: false };
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBackdrop").classList.add("open");
+      renderCard();
+    }
+
+    function startBlock(blockId) {
+      const b = BLOCKS.find(x => x.id === blockId);
+      const cards = b.cards.map((c, idx) => ({
+        id: `${b.id}-${idx}`,
+        blockTitle: b.title,
+        q: c[0],
+        a: c[1]
+      }));
+      playTone(540, 0.08);
+      openSession(`${b.icon} Bloco ${b.id}: ${b.title}`, cards);
+    }
+
+    function renderCard() {
+      const c = session.cards[session.index];
+      const pct = (session.index / session.cards.length) * 100;
+      document.getElementById("sessionBar").style.width = pct + "%";
+      const tag = document.getElementById("cardTag");
+      const body = document.getElementById("cardBody");
+      const hint = document.getElementById("cardHint");
+      const fc = document.getElementById("frontControls");
+      const bc = document.getElementById("backControls");
+
+      if (!session.flipped) {
+        tag.textContent = `${c.blockTitle} • Card ${session.index + 1}/${session.cards.length}`;
+        body.className = "card-text";
+        body.textContent = c.q;
+        hint.textContent = "Toque no card para revelar a resposta";
+        fc.style.display = "grid";
+        bc.style.display = "none";
+      } else {
+        tag.textContent = "RESPOSTA";
+        body.className = "card-answer";
+        body.textContent = c.a;
+        hint.textContent = "Avalie seu desempenho";
+        fc.style.display = "none";
+        bc.style.display = "grid";
+      }
+    }
+
+    function flipCard() {
+      session.flipped = !session.flipped;
+      playTone(session.flipped ? 680 : 440, 0.07);
+      renderCard();
+    }
+
+    function nextCard() {
+      session.index++;
+      session.flipped = false;
+      if (session.index >= session.cards.length) {
+        document.getElementById("sessionBar").style.width = "100%";
+        playTone(784, 0.12);
+        setTimeout(() => playTone(1046, 0.2), 110);
+        document.getElementById("modalBackdrop").classList.remove("open");
+        saveState();
+        updateStats();
+        renderTrail();
+        return;
+      }
+      renderCard();
+    }
+
+    function gradeCard(level) {
+      const c = session.cards[session.index];
+      updateStreakOnAction();
+      if (level === "good") {
+        state.mastered[c.id] = true;
+        state.reviewQueue = state.reviewQueue.filter(id => id !== c.id);
+        state.xp += 10;
+        playTone(880, 0.12);
+      } else if (level === "hard") {
+        state.xp += 5;
+        if (!state.reviewQueue.includes(c.id)) state.reviewQueue.push(c.id);
+        playTone(587, 0.1);
+      } else {
+        delete state.mastered[c.id];
+        if (!state.reviewQueue.includes(c.id)) state.reviewQueue.push(c.id);
+        playTone(250, 0.16, "triangle");
+      }
+      saveState();
+      updateStats();
+      nextCard();
+    }
+
+    document.getElementById("flashcard").addEventListener("click", flipCard);
+    document.getElementById("flipBtn").addEventListener("click", flipCard);
+    document.getElementById("skipBtn").addEventListener("click", nextCard);
+    document.getElementById("againBtn").addEventListener("click", () => gradeCard("again"));
+    document.getElementById("hardBtn").addEventListener("click", () => gradeCard("hard"));
+    document.getElementById("goodBtn").addEventListener("click", () => gradeCard("good"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      updateStats();
+      renderTrail();
+    });
+
+    document.getElementById("quickReviewBtn").addEventListener("click", () => {
+      const pool = getAllCards().filter(c => activeModule === 0 || c.module === activeModule);
+      const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 15);
+      openSession("⚡ Revisão Rápida (15 cards)", shuffled);
+    });
+
+    document.getElementById("reviewWrongBtn").addEventListener("click", () => {
+      const all = getAllCards();
+      const pend = all.filter(c => state.reviewQueue.includes(c.id));
+      openSession("🔁 Revisão de Pendentes", pend);
+    });
+
+    document.querySelectorAll("#moduleTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#moduleTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeModule = parseInt(btn.dataset.mod, 10);
+        playTone(500, 0.05);
+        renderTrail();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderTrail();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.light = !state.light;
+      saveState();
+      updateStats();
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      state.sound = !state.sound;
+      saveState();
+      updateStats();
+      playTone(620, 0.08);
+    });
+
+    document.getElementById("cpfBtn").addEventListener("click", () => {
+      const input = prompt("Digite seu CPF (será exibido apenas mascarado na marca d'água):", "");
+      if (input !== null && input.trim() !== "") {
+        state.cpfMasked = maskCPF(input);
+        saveState();
+        renderWatermark();
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Deseja zerar todo o progresso, XP, nível e ofensiva?")) {
+        state = {
+          xp: 0,
+          streak: 1,
+          lastStudyDate: new Date().toISOString().slice(0, 10),
+          mastered: {},
+          reviewQueue: [],
+          light: state.light,
+          sound: state.sound,
+          cpfMasked: state.cpfMasked
+        };
+        saveState();
+        updateStats();
+        renderTrail();
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw_futurista.js").catch(() => {});
+    }
+
+    renderWatermark();
+    updateStats();
+    renderTrail();
+  </script>
+</body>
+</html>
